@@ -66,11 +66,9 @@ resource "aws_subnet" "private2" {
   }
 }
 
-#nat gateway
-resource "aws_eip" "eip" { # Changed from "name" to "eip" to match reference
-  vpc = true
+#nat gateway        
+resource "aws_eip" "eip" {
 }
-
 resource "aws_nat_gateway" "nat" {
   allocation_id = aws_eip.eip.id # Now matches the resource name
   subnet_id     = aws_subnet.public1.id
